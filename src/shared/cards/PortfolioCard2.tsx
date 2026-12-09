@@ -36,7 +36,14 @@ export default function PortfolioCard2({
       data-category={category}
     >
       <Link to={link} className="alt-portfolio-thumb mb-15 p-relative fix d-block">
-        <img src={img} alt={title} width={600} height={400} className="w-100 img-cover" />
+        <img
+          src={img}
+          alt={title}
+          width={600}
+          height={400}
+          className="w-100"
+          style={{ aspectRatio: "16 / 10", objectFit: "contain", backgroundColor: "#f4f5f7" }}
+        />
         <span className="alt-portfolio-btn">
           <div className="content changeless">
             <span className="bg-transparent text-uppercase border px-3 py-2 rounded-pill common-white fz-font-label">

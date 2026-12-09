@@ -1,4 +1,6 @@
-import { Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import MainLayout from "@/layouts/MainLayout";
 import About1Page from "@/pages/About1Page";
 import About2Page from "@/pages/About2Page";
@@ -61,11 +63,34 @@ import TeamPage from "@/pages/TeamPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 export default function App() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const smoother = ScrollSmoother.get();
+    if (hash) {
+      const id = hash.replace("#", "");
+      const el = document.getElementById(id);
+      if (el) {
+        if (smoother) {
+          smoother.scrollTo(el, true);
+        } else {
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+        }
+      }
+    } else {
+      if (smoother) {
+        smoother.scrollTo(0, false);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+  }, [pathname, hash]);
+
   return (
     <Routes>
-      <Route element={<MainLayout headerStyle={1} footerStyle={1} />}>
-        <Route path="/" element={<Home16Page />} />
-        <Route path="/index-dark" element={<Home16Page />} />
+      <Route element={<MainLayout headerStyle={3} footerStyle={3} />}>
+        <Route path="/" element={<Home3Page />} />
+        <Route path="/index-dark" element={<Home3Page />} />
       </Route>
       <Route element={<MainLayout headerStyle={1} footerStyle={1} noFooter />}>
         <Route path="/portfolio-curtain" element={<PortfolioCurtainPage />} />
@@ -104,7 +129,6 @@ export default function App() {
         <Route path="/portfolio-5" element={<Portfolio5Page />} />
         <Route path="/portfolio-6" element={<Portfolio6Page />} />
         <Route path="/portfolio-details-1" element={<PortfolioDetails1Page />} />
-        <Route path="/portfolio-details-2" element={<PortfolioDetails2Page />} />
         <Route path="/portfolio-details-3" element={<PortfolioDetails3Page />} />
         <Route path="/portfolio-details-3/:slug" element={<PortfolioDetails3Page />} />
         <Route path="/portfolio-details-4" element={<PortfolioDetails4Page />} />
@@ -124,6 +148,8 @@ export default function App() {
       <Route element={<MainLayout headerStyle={3} footerStyle={3} />}>
         <Route path="/index-3" element={<Home3Page />} />
         <Route path="/index-3-dark" element={<Home3Page />} />
+        <Route path="/portfolio-details-2" element={<PortfolioDetails2Page />} />
+        <Route path="/portfolio-details-2/:slug" element={<PortfolioDetails2Page />} />
       </Route>
       <Route element={<MainLayout headerStyle={4} footerStyle={4} />}>
         <Route path="/index-4" element={<Home4Page />} />

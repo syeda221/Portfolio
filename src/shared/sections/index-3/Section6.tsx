@@ -25,96 +25,72 @@ const ARROW_CIRCLE = (
 const CASE_STUDIES = [
     {
         classList: "col-lg-6",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-63.webp",
-        category: "ui design",
-        headline: "+72% ROAS in 90 days",
+        link: "/portfolio-details-2/crm-lead-management",
+        linkCase: "/portfolio-details-2/crm-lead-management",
+        img: "/assets/imgs/projects/crm-dashboard.jpg",
+        category: "CRM & Sales Pipeline",
+        headline: "ClientHub CRM & Pipeline System",
         description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "Ecommerce Brand",
+            "A full-featured CRM web application for managing leads, deals, sales pipelines, follow-up tasks, and team revenue targets in real time.",
+        title: "CRM & Lead Management",
         featured: true,
     },
     {
         classList: "col-lg-6",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-64.webp",
-        category: "Growth",
-        headline: "3× qualified leads in 4 months",
+        link: "/portfolio-details-2/hrms-qr-attendance",
+        linkCase: "/portfolio-details-2/hrms-qr-attendance",
+        img: "/assets/imgs/projects/hrms-app.jpg",
+        category: "Mobile App & HRMS",
+        headline: "HRMS & QR Attendance System",
         description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "SaaS Startup",
+            "Employees check in by scanning a QR code that refreshes every few minutes, so nobody can fake attendance. Flutter mobile app connected to a Laravel admin panel.",
+        title: "HRMS & QR Attendance",
         featured: false,
     },
     {
         classList: "col-lg-6",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-65.webp",
-        category: "Conversion",
-        headline: "–38% Cost per acquisition",
+        link: "/portfolio-details-2/erp-inventory-suite",
+        linkCase: "/portfolio-details-2/erp-inventory-suite",
+        img: "/assets/imgs/projects/erp-dashboard.jpg",
+        category: "ERP & Operations",
+        headline: "Sales, Inventory & Accounting Systems",
         description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "Fintech Platform",
+            "Worked as full-stack developer and project manager on Laravel systems for sales, accounting and warehouse management, from understanding the business to going live.",
+        title: "ERP & Inventory Suite",
         featured: false,
     },
     {
         classList: "col-lg-6",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-66.webp",
-        category: "Brand",
-        headline: "+41% conversion rate",
+        link: "/portfolio-details-2/hootspend-ai-tracker",
+        linkCase: "/portfolio-details-2/hootspend-ai-tracker",
+        img: "/assets/imgs/projects/hootspend-ai.jpg",
+        category: "AI & Web App",
+        headline: "Hootspend — AI Expense Tracker",
         description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "B2B Service Company",
-        featured: false,
-    },
-    {
-        classList: "col-lg-6",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-67.webp",
-        category: "Performance",
-        headline: "+54% revenue growth YoY",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "DTC Brand",
-        featured: false,
-    },
-    {
-        classList: "col-lg-6",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-68.webp",
-        category: "Performance",
-        headline: "$1.4M revenue in 6 months",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "Global Brand",
+            "An AI-powered expense tracker with a friendly owl mascot, built using the Groq API for smart budget insights and spending analysis.",
+        title: "AI Expense Tracker",
         featured: false,
     },
 ];
 
 const TAGS = [
-    "[ Conversion-focused ]",
-    "[ Data-driven ]",
-    "[ Built for scale ]",
-    "[ User-centric ]",
-    "[Future-proof]",
+    "[ Business-focused ]",
+    "[ Process-driven ]",
+    "[ Built to grow ]",
+    "[ User-focused ]",
+    "[ Practical and adaptable ]",
 ];
 
 export default function Section6() {
     return (
-        <div className="sec-6-home-3 portfolio-area bg-neutral-50 pt-120">
+        <div id="projects" className="sec-6-home-3 portfolio-area bg-neutral-50 pt-120">
             <div className="container">
                 <div className="row g-4 align-items-end mb-40">
                     <div className="col-lg-8">
                         <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">CASE STUDIES</span>
-                                <span className="text-2">CASE STUDIES</span>
+                                <span className="text-1">PROJECT HIGHLIGHTS</span>
+                                <span className="text-2">PROJECT HIGHLIGHTS</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -122,7 +98,7 @@ export default function Section6() {
                             </i>
                         </span>
                         <h3 className="reveal-text mb-0">
-                            <RevealText>Real Results. Proven Impact.</RevealText>
+                            <RevealText>Real Business Challenges. Practical Software Solutions.</RevealText>
                         </h3>
                     </div>
                     <div className="col-xxl-3 col-lg-4 ms-auto d-flex justify-content-lg-end">
@@ -136,7 +112,7 @@ export default function Section6() {
                                 {ARROW_CIRCLE}
                             </Link>
                             <Link className="at-btn z-index-1" to="/portfolio-2">
-                                Explore all case studies
+                                Explore selected work
                             </Link>
                             <Link className="at-btn-circle" to="/portfolio-2">
                                 {ARROW_CIRCLE}
@@ -160,7 +136,7 @@ export default function Section6() {
                             featuredHtml={
                                 item.featured ? (
                                     <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white">
-                                        FEATURED CASE
+                                        FEATURED PROJECT
                                     </span>
                                 ) : undefined
                             }

@@ -1,209 +1,146 @@
-import { Link } from "react-router-dom";
-import SwiperDynamic from "@/shared/components/SwiperDynamic";
+import { Link, useParams } from "react-router-dom";
 
-const ARROW_SVG = (
-    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
-            fill="currentColor"
-        />
-    </svg>
-);
+type ProjectDetail = {
+  category: string;
+  title: string;
+  description: string;
+  images: string[];
+  techStack: string[];
+  highlights: string[];
+};
 
-const SLIDER_IMAGES = [
-    { src: "/assets/imgs/pages/img-177.webp", alt: "Klarus AI" },
-    { src: "/assets/imgs/pages/img-176.webp", alt: "Klarus AI" },
-    { src: "/assets/imgs/pages/img-178.webp", alt: "Klarus AI" },
-    { src: "/assets/imgs/pages/img-179.webp", alt: "Klarus AI" },
-    { src: "/assets/imgs/pages/img-180.webp", alt: "Klarus AI" },
-];
-
-const NEBULA_INTRO =
-    "Nebula is a comprehensive fashion brand identity project dedicated to sculpting a distinctive, modern, and highly expressive visual language. While many brands settle for being seen, Nebula aims to be felt—bridging the gap between avant-garde artistry and wearable design.";
-
-function InfoRow({ label, value }: { label: string; value: string }) {
-    return (
-        <div className="d-flex justify-content-between border-bottom-100 py-4">
-            <p className="fz-font-md neutral-900 mb-0">{label}</p>
-            <p className="fz-font-lg fw-600 mb-0 neutral-900">{value}</p>
-        </div>
-    );
-}
+const PROJECTS: Record<string, ProjectDetail> = {
+  "crm-lead-management": {
+    category: "CRM & Sales Pipeline",
+    title: "ClientHub CRM & Pipeline System",
+    description:
+      "A full-featured CRM web application for managing leads, deals, sales pipelines, follow-up tasks, and team revenue targets in real time.",
+    images: ["/assets/imgs/projects/crm-dashboard.jpg", "/assets/imgs/projects/erp-dashboard.jpg"],
+    techStack: ["Laravel", "MySQL", "REST APIs", "React", "TypeScript", "Role-Based Access"],
+    highlights: [
+      "Lead capture, qualification stages, and visual sales pipeline tracking.",
+      "Deal value forecasting with monthly revenue vs. target analytics.",
+      "Automated follow-up task reminders and team activity logs.",
+      "Role-based permissions for sales reps, managers, and admins.",
+      "Exportable performance reports and lead source breakdowns.",
+    ],
+  },
+  "hrms-qr-attendance": {
+    category: "Mobile App & HRMS",
+    title: "HRMS & QR Attendance System",
+    description:
+      "Employees check in by scanning a QR code that refreshes every few minutes, so nobody can fake attendance. Flutter mobile app connected to a Laravel admin panel.",
+    images: ["/assets/imgs/projects/hrms-app.jpg", "/assets/imgs/qunoot-hero-right.png"],
+    techStack: ["Flutter", "Laravel", "MySQL", "REST APIs", "QR Auth", "Real-Time Sync"],
+    highlights: [
+      "Dynamic, time-expiring QR codes to prevent proxy or fake check-ins.",
+      "Cross-platform Flutter mobile app synced with a Laravel admin dashboard.",
+      "Live daily attendance overview, late arrivals, and punctuality tracking.",
+      "Employee profiles, department records, and role-based access control.",
+      "One-click attendance reports ready for monthly payroll processing.",
+    ],
+  },
+  "erp-inventory-suite": {
+    category: "ERP & Operations",
+    title: "Sales, Inventory & Accounting Systems",
+    description:
+      "Worked as full-stack developer and project manager on Laravel systems for sales, accounting, and warehouse management, from understanding the business to going live.",
+    images: ["/assets/imgs/projects/erp-dashboard.jpg", "/assets/imgs/qunoot-hero-right.png"],
+    techStack: ["Laravel", "MySQL", "Multi-Branch", "Accounting", "Inventory", "REST APIs"],
+    highlights: [
+      "Unified sales orders, purchase orders, and invoicing in one connected system.",
+      "Multi-branch inventory tracking with low-stock alerts and stock transfers.",
+      "Automated customer/supplier ledgers, payables, and receivables.",
+      "Approval workflows for purchases, expenses, and stock adjustments.",
+      "Real-time revenue vs. expense dashboards for business owners.",
+    ],
+  },
+  "hootspend-ai-tracker": {
+    category: "AI & Web App",
+    title: "Hootspend — AI Expense Tracker",
+    description:
+      "An AI-powered expense tracker with a friendly owl mascot, built using the Groq API for smart budget insights and spending analysis.",
+    images: ["/assets/imgs/projects/hootspend-ai.jpg", "/assets/imgs/projects/crm-dashboard.jpg"],
+    techStack: ["Groq AI API", "Laravel", "React", "TypeScript", "Charting", "REST APIs"],
+    highlights: [
+      "AI assistant powered by the Groq API for instant spending advice.",
+      "Interactive weekly spending charts and category-wise budget progress.",
+      "Real-time tracking of total spent, remaining budget, and monthly savings goals.",
+      "Friendly owl mascot UI designed for a clean, engaging user experience.",
+      "Built as a competition project showcasing fast AI integration.",
+    ],
+  },
+};
 
 export default function Section1() {
-    return (
-        <section className="sec-1-portfolio-details-2 overflow-hidden pt-150 pb-130">
-            <div className="container">
-                <div className="row align-items-end">
-                    <div className="col-md-9">
-                        <h1 className="fz-ds-1 lh-1 fw-500 d-flex mb-0">
-                            Nebula<sup className="fz-80 fw-400 top-0">®</sup>
-                        </h1>
-                        <h5 className="fw-600 mb-0">Fashion Brand Identity Design</h5>
-                    </div>
-                    <div className="col-md-3 ms-auto text-md-end">
-                        <Link to="#" className="border-bottom-900 d-inline-block">
-                            <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">live demo</span>
-                                    <span className="text-2">live demo</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                        </Link>
-                    </div>
-                </div>
-                <div className="row">
-                    <div className="col-12 pt-30">
-                        <img
-                            src="/assets/imgs/pages/img-181.webp"
-                            alt="Klarus AI"
-                            width={1200}
-                            height={700}
-                            className="w-100" loading="lazy" />
-                    </div>
-                    <div className="col-lg-8">
-                        <p className="fz-font-2xl fw-400 neutral-900 mt-60 mb-60">{NEBULA_INTRO}</p>
-                    </div>
-                    <div className="col-lg-5 pr-100 pb-lg-0 pb-40">
-                        <img
-                            src="/assets/imgs/pages/img-182.webp"
-                            alt="Klarus AI"
-                            width={600}
-                            height={650}
-                            className="w-100" loading="lazy" />
-                    </div>
-                    <div className="col-lg-7">
-                        <div className="pb-120">
-                            <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                                <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                    <li className="sec-2-home-5__list-item">
-                                        <h6 className="mb-0 fw-600">Introduction</h6>
-                                    </li>
-                                </ul>
-                            </div>
-                            <InfoRow label="Client" value="Nebula Labs" />
-                            <InfoRow label="Release Date" value="2024" />
-                            <InfoRow label="Role" value="UI/UX Designer" />
-                            <InfoRow label="Duration" value="6 Weeks" />
-                            <p className="fz-font-2xl fw-400 neutral-900 mt-40 mb-0">{NEBULA_INTRO}</p>
-                        </div>
-                        <div className="pb-120">
-                            <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                                <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                    <li className="sec-2-home-5__list-item">
-                                        <h6 className="mb-0 fw-600">The Solution</h6>
-                                    </li>
-                                </ul>
-                            </div>
-                            <p className="fz-font-xl neutral-900">
-                                The final identity system features a clean logotype, a balanced color palette, and
-                                carefully selected typography. Each element works together to create a cohesive and
-                                recognizable fashion brand, adaptable across packaging, lookbooks, retail materials, and
-                                digital platforms.
-                            </p>
-                            <h6 className="py-3">Key Features</h6>
-                            <ul className="ps-4">
-                                <li className="neutral-950">
-                                    Distinctive logotype with a modern, fashion-forward aesthetic
-                                </li>
-                                <li className="neutral-950">Curated color palette reflecting the brand&apos;s identity and mood</li>
-                                <li className="neutral-950">Custom typography system for editorial and commercial use</li>
-                                <li className="neutral-950">
-                                    Cohesive visual language across print, packaging, and digital assets
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                                <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                    <li className="sec-2-home-5__list-item">
-                                        <h6 className="mb-0 fw-600">Outcome</h6>
-                                    </li>
-                                </ul>
-                            </div>
-                            <p className="fz-font-xl fw-500 neutral-900 mb-0">
-                                Nebula successfully emerges as a confident fashion brand with a timeless yet contemporary
-                                identity. The project demonstrates how thoughtful brand design can elevate perception,
-                                strengthen recognition, and create emotional connection within a competitive fashion
-                                landscape.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+  const { slug } = useParams<{ slug: string }>();
+  const project = (slug && PROJECTS[slug]) || PROJECTS["crm-lead-management"];
+
+  return (
+    <section className="pt-140 pb-100">
+      <div className="container">
+        <div className="mb-4">
+          <Link to="/#projects" className="fz-font-md neutral-500 text-decoration-none">
+            &larr; Back to Projects
+          </Link>
+        </div>
+
+        <span className="d-inline-block text-uppercase fz-font-label fw-600 theme-primary mb-2">
+          {project.category}
+        </span>
+        <h1 className="fw-800 mb-3">{project.title}</h1>
+        <p className="fz-font-lg neutral-500 mb-5" style={{ maxWidth: "720px" }}>
+          {project.description}
+        </p>
+
+        <div className="row g-4 mb-5">
+          {project.images.map((src, idx) => (
+            <div key={idx} className="col-md-6">
+              <div className="rounded-4 overflow-hidden bg-neutral-50 p-2">
+                <img
+                  src={src}
+                  alt={`${project.title} preview ${idx + 1}`}
+                  className="w-100 rounded-3"
+                  style={{ aspectRatio: "16 / 10", objectFit: "contain" }}
+                />
+              </div>
             </div>
-            <SwiperDynamic
-                className="swiper about-me-slider-active pt-100 pb-100 at-item-anime-area"
-                slidesPerView={2}
-                spaceBetween={24}
-                loop
-                breakpoints={{
-                    576: { slidesPerView: 1, spaceBetween: 24 },
-                    768: { slidesPerView: 1, spaceBetween: 24 },
-                    992: { slidesPerView: 2, spaceBetween: 30 },
-                }}
-            >
-                {SLIDER_IMAGES.map((slide, index) => (
-                    <div key={index} className="about-me-slider-thumb at-item-anime marque">
-                        <img
-                            src={slide.src}
-                            alt={slide.alt}
-                            width={770}
-                            height={560}
-                            className="w-100 rounded-4" loading="lazy" />
-                    </div>
-                ))}
-            </SwiperDynamic>
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-7 ms-auto">
-                        <div className="testimonial-author d-flex align-items-start mb-0 gap-4 pb-100 w-75">
-                            <div>
-                                <div className="testimonial-left-img size-50 rounded-3 overflow-hidden">
-                                    <img
-                                        src="/assets/imgs/template/avatar/avatar-20.webp"
-                                        alt="Klarus AI"
-                                        width={50}
-                                        height={50}
-                                        className="img-cover" loading="lazy" />
-                                </div>
-                            </div>
-                            <div className="testimonial-content">
-                                <p className="fz-3xl neutral-900 fw-400">
-                                    &quot;Klarus AI completely transformed how we present our brand online. Their strategic
-                                    mindset and attention to detail resulted in a digital experience that feels both
-                                    refined and high-performing.&quot;
-                                </p>
-                                <h6 className="testimonial-content-author-name fw-600 mb-0 fz-font-md">
-                                    Elena Morrison
-                                </h6>
-                                <p className="testimonial-content-author-position m-0 fz-font-label">
-                                    Creative Director, Nebula Labs
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-12 pb-50">
-                        <img
-                            src="/assets/imgs/pages/img-187.webp"
-                            alt="Klarus AI"
-                            width={1200}
-                            height={700}
-                            className="w-100" loading="lazy" />
-                    </div>
-                    <div className="col-12">
-                        <img
-                            src="/assets/imgs/pages/img-188.webp"
-                            alt="Klarus AI"
-                            width={1200}
-                            height={700}
-                            className="w-100" loading="lazy" />
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+          ))}
+        </div>
+
+        <style>{`
+          @keyframes techMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .tech-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: techMarquee 18s linear infinite;
+          }
+          .tech-marquee-track:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
+        <div className="bg-neutral-900 rounded-4 py-3 px-4 mb-4 overflow-hidden changeless">
+          <div className="tech-marquee-track align-items-center gap-4 text-nowrap">
+            {[...project.techStack, ...project.techStack, ...project.techStack, ...project.techStack].map((tech, idx) => (
+              <span key={idx} className="fz-font-md fw-600 text-white opacity-75">
+                {tech} &nbsp;&bull;
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-neutral-50 rounded-4 p-4 p-md-5">
+          <h4 className="fw-700 mb-4">Key Highlights</h4>
+          <ul className="ps-3 mb-0 d-flex flex-column gap-2 fz-font-md neutral-900">
+            {project.highlights.map((item, idx) => (
+              <li key={idx}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }

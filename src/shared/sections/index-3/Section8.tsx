@@ -15,6 +15,7 @@ const ARROW_SVG = (
 export default function Section8() {
     return (
         <section
+            id="contact"
             className="home-3-section-8 bg-cover pt-120 pb-120 bg-neutral-900"
             data-background="/assets/imgs/pages/bg-img-3.webp"
             style={{
@@ -24,47 +25,43 @@ export default function Section8() {
         >
             <div className="container">
                 <div className="row g-4 align-items-center">
-                    <div className="col-lg-5 me-auto">
-                        <h2 className="reveal-text mb-0 pe-lg-5 text-white">
-                            <RevealText>Ready to turn marketing into a growth engine?</RevealText>
+                    <div className="col-lg-8 mx-auto text-center">
+                        <h2 className="reveal-text mb-0 text-white">
+                            <RevealText>Looking for a reliable full-stack developer?</RevealText>
                         </h2>
                         <p className="text-white fz-xl py-4">
-                            Let&apos;s audit your current marketing and <br /> uncover your biggest growth
-                            opportunities.
+                            Whether you&apos;re a founder building a custom product or a team scaling up, let&apos;s build fast, secure software together.
                         </p>
                         <div
-                            className="at-btn-group at-btn-group-transparent at_fade_anim"
+                            className="at-btn-group at-btn-group-transparent at_fade_anim justify-content-center"
                             data-delay=".4"
                             data-fade-from="bottom"
                             data-ease="bounce"
                         >
-                            <Link className="at-btn-circle" to="/portfolio-1">
+                            <a
+                                className="at-btn-circle"
+                                href="https://wa.me/923363110155?text=Hi%20Qunoot%2C%20I%27d%20like%20to%20discuss%20a%20project%20or%20opportunity%20with%20you."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 {ARROW_SVG}
-                            </Link>
-                            <Link className="at-btn z-index-1" to="/portfolio-1">
-                                View latest projects
-                            </Link>
-                            <Link className="at-btn-circle" to="/portfolio-1">
+                            </a>
+                            <a
+                                className="at-btn z-index-1"
+                                href="https://wa.me/923363110155?text=Hi%20Qunoot%2C%20I%27d%20like%20to%20discuss%20a%20project%20or%20opportunity%20with%20you."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Let&apos;s Connect
+                            </a>
+                            <a
+                                className="at-btn-circle"
+                                href="https://wa.me/923363110155?text=Hi%20Qunoot%2C%20I%27d%20like%20to%20discuss%20a%20project%20or%20opportunity%20with%20you."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 {ARROW_SVG}
-                            </Link>
-                        </div>
-                    </div>
-                    <div className="col-lg-5">
-                        <div className="p-relative rounded-4 overflow-hidden">
-                            <img
-                                src="/assets/imgs/pages/img-70.webp"
-                                alt="Klarus AI"
-                                width={600}
-                                height={400}
-                                className="img-cover w-100 h-100" loading="lazy" />
-                            <div className="p-absolute bottom-0 start-0 m-5">
-                                <img
-                                    src="/assets/imgs/template/logo/favicon-md.webp"
-                                    alt="Klarus AI"
-                                    width={63}
-                                    height={69}
-                                    style={{ width: "auto", height: "auto" }} loading="lazy" />
-                            </div>
+                            </a>
                         </div>
                     </div>
                 </div>

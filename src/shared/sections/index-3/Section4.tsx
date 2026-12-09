@@ -20,11 +20,11 @@ const NAV_ARROW = (
 );
 
 const NAV_ITEMS = [
-    { num: "01", title: "Performance Marketing" },
-    { num: "02", title: "SEO & Content Growth" },
-    { num: "03", title: "Rate Optimization" },
-    { num: "04", title: "Marketing Automation" },
-    { num: "05", title: "Analytics & Attribution" },
+    { num: "01", title: "Custom ERP Systems" },
+    { num: "02", title: "Inventory & Warehouse" },
+    { num: "03", title: "Sales & Accounting" },
+    { num: "04", title: "HRMS & Workforce" },
+    { num: "05", title: "Mobile Apps" },
 ];
 
 const ICON_1 = (
@@ -60,46 +60,76 @@ const ICON_5 = (
 const SCROLL_ITEMS = [
     {
         icon: ICON_1,
-        title: "Paid ads across Google, Meta, TikTok, LinkedIn",
-        bullets: ["Campaign strategy & planning", "Ad creative & copy testing", "Audience targeting & retargeting", "Budget optimization & scaling", "ROAS & CPA optimization"],
-        img: "/assets/imgs/pages/img-58.webp",
+        title: "Business workflows designed around your actual operations",
+        bullets: [
+            "Requirement analysis and workflow planning",
+            "Custom modules for day-to-day operations",
+            "Role-based access and user permissions",
+            "Validation, security, and reliable data handling",
+            "Dashboards, reports, and operational visibility",
+        ],
+        img: "/assets/imgs/services/erp.webp",
     },
     {
         icon: ICON_2,
-        title: "Search visibility that compounds over time",
-        bullets: ["Keyword research & search intent mapping", "On-page SEO optimization", "Content strategy & editorial planning", "Technical SEO audits", "Link building & authority growth"],
-        img: "/assets/imgs/pages/img-59.webp",
+        title: "Real-time stock control across every location",
+        bullets: [
+            "Product, SKU, and category management",
+            "Multi-warehouse and location tracking",
+            "Stock in, stock out, and transfer records",
+            "Low stock alerts and reorder reminders",
+            "Stock valuation and movement reports",
+        ],
+        img: "/assets/imgs/services/inventory.webp",
     },
     {
         icon: ICON_3,
-        title: "Optimization – Turning high-intent traffic into loyal",
-        bullets: ["Funnel analysis & user behavior tracking", "Landing page optimization", "A/B testing & experimentation", "UX & messaging refinement", "Conversion tracking setup"],
-        img: "/assets/imgs/pages/img-60.webp",
+        title: "From first order to final ledger, in one connected system",
+        bullets: [
+            "Quotations, sales orders, and invoicing",
+            "Purchase orders and supplier management",
+            "Payments, receivables, and payables tracking",
+            "Sales commission and profit calculation",
+            "Financial reports and account summaries",
+        ],
+        img: "/assets/imgs/services/sales.webp",
     },
     {
         icon: ICON_4,
-        title: "Scale campaigns with smart workflows",
-        bullets: ["Email & lifecycle automation", "CRM integration & setup", "Lead scoring & segmentation", "Automated nurturing flows", "Campaign performance triggers"],
-        img: "/assets/imgs/pages/img-61.webp",
+        title: "Simplify attendance, shifts, and employee management",
+        bullets: [
+            "Employee records and profiles",
+            "Attendance check-in and check-out tracking",
+            "Shift scheduling and timing management",
+            "Leave requests with approval workflows",
+            "HR reports and payroll-ready data",
+        ],
+        img: "/assets/imgs/services/hrms.webp",
     },
     {
         icon: ICON_5,
-        title: "Track what truly drives long-term revenue performance",
-        bullets: ["GA4 & event tracking setup", "Multi-touch attribution modeling", "Dashboard & reporting systems", "Funnel & cohort analysis", "Data-driven optimization insights"],
-        img: "/assets/imgs/pages/img-62.webp",
+        title: "Mobile apps connected to your business system",
+        bullets: [
+            "Cross-platform Flutter apps for Android and iOS",
+            "Laravel backend and REST API development",
+            "Secure login and role-based access",
+            "Real-time sync with web admin panels",
+            "Attendance, tracking, and field-work apps",
+        ],
+        img: "/assets/imgs/services/mobile.webp",
     },
 ];
 
 export default function Section4() {
     return (
-        <section className="sec-4-home-3 pt-120 z-n1">
+        <section id="about" className="sec-4-home-3 pt-120 z-n1">
             <div className="container">
                 <div className="row g-4 align-items-end">
                     <div className="col-xxl-10 col-12">
                         <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">What we do</span>
-                                <span className="text-2">What we do</span>
+                                <span className="text-1">What I Can Build for You</span>
+                                <span className="text-2">What I Can Build for You</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -108,17 +138,17 @@ export default function Section4() {
                         </span>
                         <h3 className="reveal-text mb-0">
                             <RevealText>
-                                We turn ideas into high-impact digital solutions that attract customers, boost conversions, and accelerate sustainable growth.
+                                Custom ERPs, web apps, APIs, and connected mobile apps built for your business.
                             </RevealText>
                         </h3>
                     </div>
                     <div className="col-xxl-4 col-12 d-flex justify-content-lg-end">
                         <div className="at-btn-group at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
-                            <Link to="/portfolio-1" className="at-btn-circle">
+                            <Link to="/#projects" className="at-btn-circle">
                                 {ARROW_CIRCLE}
                             </Link>
-                            <Link to="/portfolio-1" className="at-btn z-index-1">
-                                View latest projects
+                            <Link to="/#projects" className="at-btn z-index-1">
+                                See my work
                             </Link>
                             <Link to="/portfolio-1" className="at-btn-circle">
                                 {ARROW_CIRCLE}
@@ -167,7 +197,7 @@ export default function Section4() {
                                         <div key={idx} className="item">
                                             <div className="container bg-neutral-50 rounded-4">
                                                 <div className="row align-items-center py-3">
-                                                    <div className="col-lg-6 col-md-7 col-12 h-100">
+                                                    <div className="col-lg-7 col-md-7 col-12 h-100">
                                                         <div className="d-flex flex-column p-xxl-5 p-4 justify-content-between h-100">
                                                             <div className="icon pb-20">{card.icon}</div>
                                                             <span className="fz-font-2xl fw-400 mb-4 text-scale-anim">{card.title}</span>
@@ -178,9 +208,15 @@ export default function Section4() {
                                                             </ul>
                                                         </div>
                                                     </div>
-                                                    <div className="col-xxl-5 col-lg-6 col-md-5 offset-xxl-1 d-none d-md-block">
+                                                    <div className="col-lg-5 col-md-5 d-none d-md-block pe-4">
                                                         <div className="rounded-3 overflow-hidden">
-                                                            <img className="img-cover" src={card.img} alt="Klarus AI" width={500} height={350} loading="lazy" />
+                                                            <img
+                                                                className="w-100 img-cover"
+                                                                style={{ maxHeight: "220px", objectFit: "cover", objectPosition: "top" }}
+                                                                src={card.img}
+                                                                alt={card.title}
+                                                                loading="lazy"
+                                                            />
                                                         </div>
                                                     </div>
                                                 </div>
